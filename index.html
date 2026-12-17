@@ -192,7 +192,7 @@ const SOCIAL = [
   {k:"tt", name:"تيك توك", user:"@jouri.demo", url:""},
   {k:"x", name:"إكس", user:"@jouri_demo", url:""}
 ];
-const INFO = [["أوقات الدوام", HOURS.text], ["العنوان", "الرياض، حي النرجس"], ["مناطق التوصيل", "كل أحياء الرياض"], ["رسوم التوصيل", FEE + " ر.س"], ["الدفع", "عند الاستلام"]];
+const INFO = [["أوقات الدوام", HOURS.text], ["العنوان", "المدينة المنورة، حي شوران"], ["مناطق التوصيل", "كل أحياء المدينة"], ["رسوم التوصيل", FEE + " ر.س"], ["الدفع", "عند الاستلام"]];
 const BEST = ["B-01", "B-02", "G-01", "B-05"];
 const CATS = ["الكل","باقات","ورد مفرد","صناديق وهدايا"];
 const P = [
@@ -304,7 +304,7 @@ const openCart = () => {
     <h3>طريقة الاستلام</h3><div class="seg" id="mode">${["توصيل","استلام من المحل"].map(m => `<button type="button" data-mode="${m}" aria-pressed="${form.mode === m}">${m}</button>`).join("")}</div>
     <div class="seg" id="when">${["اليوم","بكرة"].map(m => `<button type="button" data-when="${m}" aria-pressed="${form.when === m}">${m}</button>`).join("")}</div>
     <label class="f" for="fName">اسمك</label><input class="in" id="fName" autocomplete="name" maxlength="60">
-    <div id="addr"><label class="f" for="fDist">الحي والعنوان</label><input class="in" id="fDist" maxlength="120" placeholder="مثال: حي النرجس، شارع ...">
+    <div id="addr"><label class="f" for="fDist">الحي والعنوان</label><input class="in" id="fDist" maxlength="120" placeholder="مثال: حي شوران، شارع ...">
     <label class="f" for="fLoc">رابط موقعك من خرائط جوجل (اختياري)</label><input class="in" id="fLoc" inputmode="url" dir="ltr" maxlength="300" placeholder="https://maps.app.goo.gl/..."></div>
     <label class="f" for="fNotes">ملاحظات (اختياري)</label><textarea class="in" id="fNotes" maxlength="300"></textarea>
     <div class="sum" id="sum"></div><p class="err" id="err" role="alert"></p>
