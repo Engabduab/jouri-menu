@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday shop: warm, quick, made for a phone in one hand
-   IDEA a florist's printed lookbook: every bouquet drawn, coded and priced, ending in a WhatsApp order slip
-   PICTURE the bouquets themselves, each a drawn illustration filling its card
+   IDEA a florist's printed lookbook: every bouquet photographed, coded and priced, ending in a WhatsApp order slip
+   PICTURE the bouquets themselves, each a square photo filling its card
    COLOUR rose #d6336c dominant, leaf green #1f6b45 support, WhatsApp green on the send button only
    TYPE Lalezar display + Readex Pro text
    LAYOUT rose band with name and info; chips; 2-col grid on phone, 3-4 on wide; sticky cart bar; sheets slide up */
@@ -40,7 +40,7 @@ h1{font:400 clamp(38px,7vw,52px)/1.05 Lalezar,"Readex Pro",sans-serif;margin:0}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .item{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;text-align:start;padding:0;display:flex;flex-direction:column}
 .item .art{aspect-ratio:1;background:var(--rose2)}
-.item .art svg{width:100%;height:100%;display:block}
+.item .art img{width:100%;height:100%;display:block;object-fit:cover}
 .item .tx{padding:10px 14px 14px}
 .item b{display:block;font-size:16px;line-height:1.35}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
@@ -57,7 +57,7 @@ h1{font:400 clamp(38px,7vw,52px)/1.05 Lalezar,"Readex Pro",sans-serif;margin:0}
 .grab{width:56px;height:6px;border-radius:3px;background:var(--line);margin:10px auto}
 .pad{padding:6px 22px 0}
 .sheet .art{aspect-ratio:16/11;background:var(--rose2)}
-.sheet .art svg{width:100%;height:100%;display:block}
+.sheet .art img{width:100%;height:100%;display:block;object-fit:cover}
 h2{font:400 34px/1.1 Lalezar,"Readex Pro",sans-serif;margin:14px 0 2px}
 h3{font-size:17px;margin:20px 0 8px}
 .desc{color:var(--mut);margin:6px 0 0}
@@ -75,7 +75,7 @@ textarea.in{min-height:76px;resize:vertical}
 .go.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);margin-top:10px;font-size:16px;padding:12px}
 .line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .line .art{width:64px;height:64px;border-radius:14px;overflow:hidden;background:var(--rose2)}
-.line .art svg{width:100%;height:100%;display:block}
+.line .art img{width:100%;height:100%;display:block;object-fit:cover}
 .line small{display:block;color:var(--mut);font-size:13px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .seg button{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
@@ -128,7 +128,7 @@ body[data-view=home] header{padding-bottom:64px}
 .ph{display:grid;gap:16px;padding:18px 0 30px;max-width:520px;margin:0 auto}
 .ph figure{margin:0;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .ph .art{background:var(--rose2);aspect-ratio:4/3}
-.ph .art svg{width:100%;height:100%;display:block}
+.ph .art img{width:100%;height:100%;display:block;object-fit:cover}
 .ph figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}
 .ph b{display:block;font-size:19px}
 .ph .n{flex:none;background:var(--leaf);color:var(--bg);font-weight:700;border-radius:14px;padding:8px 14px}
@@ -161,10 +161,10 @@ body[data-view=home] header{padding-bottom:64px}
   <h2>معلومات المحل</h2>
   <dl class="info" id="info"></dl>
   <button class="go ghost" type="button" id="share">شارك صفحة المحل</button>
-  <p class="note">صفحة تجريبية للعرض: حسابات التواصل والموقع أمثلة، والطلب والاتصال على رقم حقيقي.</p>
+  <p class="note">صفحة تجريبية للعرض: الصور وحسابات التواصل والموقع أمثلة، والطلب والاتصال على رقم حقيقي.</p>
 </main>
 <main class="wrap" id="menuView" hidden>
-  <p class="note">متجر تجريبي للعرض: الأسماء والأسعار أمثلة، والطلب يوصل فعلاً على واتساب.</p>
+  <p class="note">متجر تجريبي للعرض: الصور والأسماء والأسعار أمثلة، والطلب يوصل فعلاً على واتساب.</p>
   <div class="chips" id="chips" role="toolbar" aria-label="الأقسام"></div>
   <div class="grid" id="grid"></div>
 </main>
@@ -196,59 +196,20 @@ const INFO = [["أوقات الدوام", HOURS.text], ["العنوان", "ال�
 const BEST = ["B-01", "B-02", "G-01", "B-05"];
 const CATS = ["الكل","باقات","ورد مفرد","صناديق وهدايا"];
 const P = [
-  {id:"B-01",cat:"باقات",name:"باقة الجوري الوردي",price:220,kind:"wrap",fl:"rose",c:["#f47aa6","#e4487f","#ffb3cd"],w:"#fbe3ec",d:"١٥ وردة جوري وردي مع أوراق أوكالبتوس، مغلّفة بورق ناعم."},
-  {id:"B-02",cat:"باقات",name:"ورد أحمر كلاسيك",price:180,kind:"wrap",fl:"rose",c:["#d62839","#a4161a","#e85d6a"],w:"#2b2b2b",d:"١٢ وردة حمراء بتغليف أسود فاخر وشريطة."},
-  {id:"B-03",cat:"باقات",name:"توليب الربيع",price:160,kind:"wrap",fl:"tulip",c:["#ff8fab","#ffd166","#f4a261"],w:"#fff4d6",d:"توليب ملوّن بألوان الربيع، ١٠ ساقات."},
-  {id:"B-04",cat:"باقات",name:"الأبيض الناعم",price:190,kind:"wrap",fl:"daisy",c:["#ffffff","#f6f1e7","#ffffff"],w:"#cfe8d8",d:"ورد أبيض وأقحوان، مناسبة للتهاني والمواليد."},
-  {id:"B-05",cat:"باقات",name:"عبّاد الشمس",price:140,kind:"wrap",fl:"sun",c:["#ffc300","#ffb000","#ffd60a"],w:"#e9d8b4",d:"٥ زهرات عباد الشمس بتغليف كرافت."},
-  {id:"S-01",cat:"ورد مفرد",name:"وردة جوري مفردة",price:25,kind:"stem",fl:"rose",c:["#d62839"],w:"#d62839",d:"وردة حمراء طويلة مع شريطة."},
-  {id:"S-02",cat:"ورد مفرد",name:"توليب في مزهرية",price:85,kind:"vase",fl:"tulip",c:["#ff8fab","#ff5d8f","#ffafcc"],w:"#9ad1d4",d:"٥ توليب وردي في مزهرية زجاج."},
-  {id:"S-03",cat:"ورد مفرد",name:"ثلاث وردات بيضاء",price:65,kind:"vase",fl:"rose",c:["#ffffff","#f6f1e7","#ffffff"],w:"#e0c3fc",d:"ثلاث وردات بيضاء في مزهرية صغيرة."},
-  {id:"G-01",cat:"صناديق وهدايا",name:"صندوق ورد فاخر",price:320,kind:"box",fl:"rose",c:["#f47aa6","#ffb3cd","#e4487f"],w:"#22161b",d:"صندوق دائري مليان جوري وردي، يدوم أطول."},
-  {id:"G-02",cat:"صناديق وهدايا",name:"ورد وشوكولاتة",price:280,kind:"box",fl:"rose",c:["#d62839","#e85d6a","#a4161a"],w:"#f2e6d0",d:"صندوق ورد أحمر مع علبة شوكولاتة."}
+  {id:"B-01",cat:"باقات",name:"باقة الجوري الوردي",price:220,d:"جوري وردي طبيعي منسّق في سلّة."},
+  {id:"B-02",cat:"باقات",name:"ورد أحمر كلاسيك",price:180,d:"باقة ورد أحمر كثيفة، للمناسبات الخاصة."},
+  {id:"B-03",cat:"باقات",name:"توليب الربيع",price:160,d:"توليب ملوّن مغلّف بورق كرافت."},
+  {id:"B-04",cat:"باقات",name:"الأبيض الناعم",price:190,d:"ورد أبيض وكريمي مع أوراق خضراء، مناسبة للتهاني والمواليد."},
+  {id:"B-05",cat:"باقات",name:"عبّاد الشمس",price:140,d:"باقة عبّاد الشمس مربوطة بالخيش."},
+  {id:"S-01",cat:"ورد مفرد",name:"وردة جوري مفردة",price:25,d:"وردة حمراء طبيعية."},
+  {id:"S-02",cat:"ورد مفرد",name:"توليب وردي في مزهرية",price:85,d:"توليب وردي طازج في مزهرية بيضاء."},
+  {id:"S-03",cat:"ورد مفرد",name:"ورد أبيض في إبريق",price:65,d:"ورد أبيض في إبريق خزف أبيض."},
+  {id:"G-01",cat:"صناديق وهدايا",name:"صندوق ورد فاخر",price:320,d:"صندوق جوري وردي بشريطة ساتان."},
+  {id:"G-02",cat:"صناديق وهدايا",name:"ورد وشوكولاتة",price:280,d:"تنسيق ورد مشكّل مع قطع شوكولاتة."}
 ];
 
-/* ---------- Drawn bouquets ---------- */
-const rnd = s => () => (s = s * 16807 % 2147483647) / 2147483647;
-const flower = (t, x, y, r, col, k) => {
-  if (t === "rose") return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${col}"/><circle r="${r*.72}" fill="#000" opacity=".08"/><path d="M${-r*.5} 0a${r*.5} ${r*.5} 0 1 1 ${r*.5} ${r*.45}a${r*.3} ${r*.3} 0 1 1 ${r*.1}-${r*.55}" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="${r*.13}" stroke-linecap="round"/><circle cx="${-r*.3}" cy="${-r*.35}" r="${r*.25}" fill="#fff" opacity=".25"/></g>`;
-  if (t === "tulip") return `<g transform="translate(${x} ${y}) rotate(${k*14})"><path d="M${-r} ${-r*.3}C${-r} ${r*1.1} ${r} ${r*1.1} ${r} ${-r*.3}L${r*.5} ${-r*1.1}L0 ${-r*.4}L${-r*.5} ${-r*1.1}Z" fill="${col}"/><path d="M0 ${-r*.4}C${-r*.3} ${r*.3} ${r*.3} ${r*.5} ${r*.2} ${r*.8}" stroke="#000" stroke-opacity=".15" stroke-width="${r*.12}" fill="none"/></g>`;
-  if (t === "daisy" || t === "sun") {
-    const n = t === "sun" ? 16 : 12, mid = t === "sun" ? "#6b3e1f" : "#ffc300";
-    let p = "";
-    for (let i = 0; i < n; i++) p += `<ellipse rx="${r*.28}" ry="${r*.62}" cy="${-r*.55}" transform="rotate(${i*360/n})" fill="${col}" stroke="#000" stroke-opacity=".08"/>`;
-    return `<g transform="translate(${x} ${y})">${p}<circle r="${r*(t==="sun"?.48:.32)}" fill="${mid}"/></g>`;
-  }
-  return "";
-};
-const leaf = (x, y, a, s) => `<path transform="translate(${x} ${y}) rotate(${a}) scale(${s})" d="M0 0C10-14 30-14 42 0C30 12 10 12 0 0Z" fill="#2f8f5b"/><path transform="translate(${x} ${y}) rotate(${a}) scale(${s})" d="M2 0H38" stroke="#1f6b45" stroke-width="1.5"/>`;
-const art = p => {
-  const r = rnd([...p.id].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) % 2147483646 + 1);
-  let g = `<defs><radialGradient id="g${p.id}" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="200" height="200" fill="url(#g${p.id})"/><ellipse cx="100" cy="186" rx="62" ry="8" fill="#000" opacity=".1"/>`;
-  const heads = [];
-  if (p.kind === "wrap") {
-    for (let i = 0; i < 12; i++) heads.push([100 + (r() - .5) * 92, 70 + (r() - .5) * 54 - Math.abs((i % 5) - 2) * 3, 15 + r() * 6]);
-    g += leaf(44, 78, -150, 1.1) + leaf(150, 70, -20, 1.1) + leaf(60, 50, -120, .9) + leaf(140, 46, -60, .9);
-    heads.sort((a, b) => a[1] - b[1]).forEach((h, i) => g += flower(p.fl, h[0], h[1], h[2], p.c[i % p.c.length], (h[0] - 100) / 40));
-    g += `<path d="M46 96L154 96L112 184L88 184Z" fill="${p.w}"/><path d="M46 96L100 104L154 96L136 132L100 120L64 132Z" fill="#000" opacity=".08"/><path d="M100 100L88 184H100Z" fill="#fff" opacity=".18"/><path d="M84 140h32M100 140c-14-10-22-2-14 4M100 140c14-10 22-2 14 4M100 140l-10 18M100 140l10 18" stroke="${p.fl==="rose"&&p.w!=="#2b2b2b"?"#d6336c":"#c9a227"}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-  } else if (p.kind === "stem") {
-    g += `<path d="M100 60C96 110 104 150 100 184" stroke="#2f8f5b" stroke-width="5" fill="none"/>` + leaf(100, 120, -150, .9) + leaf(100, 140, -30, .8) + flower(p.fl, 100, 56, 30, p.c[0], 0) + `<path d="M88 150h24M100 150c-12-9-18-1-12 4M100 150c12-9 18-1 12 4" stroke="#d6336c" stroke-width="3.5" fill="none"/>`;
-  } else if (p.kind === "vase") {
-    const n = p.fl === "tulip" ? 5 : 3;
-    for (let i = 0; i < n; i++) { const x = 100 + (i - (n - 1) / 2) * 24, y = 62 + Math.abs(i - (n - 1) / 2) * 12; g += `<path d="M100 130Q${(x + 100) / 2} 100 ${x} ${y}" stroke="#2f8f5b" stroke-width="4" fill="none"/>`; heads.push([x, y, p.fl === "tulip" ? 16 : 20]); }
-    g += leaf(100, 120, -140, .8) + leaf(100, 116, -40, .8);
-    heads.forEach((h, i) => g += flower(p.fl, h[0], h[1], h[2], p.c[i % p.c.length], (h[0] - 100) / 30));
-    g += `<path d="M76 122H124L118 184H82Z" fill="${p.w}" opacity=".85"/><path d="M76 122H124L122 140H78Z" fill="#fff" opacity=".35"/><path d="M84 128L88 178" stroke="#fff" stroke-width="5" opacity=".5"/>`;
-  } else {
-    g += `<ellipse cx="100" cy="112" rx="70" ry="18" fill="${p.w}"/>`;
-    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; heads.push([100 + Math.cos(a) * (i % 2 ? 40 : 22) + (r() - .5) * 8, 100 + Math.sin(a) * (i % 2 ? 10 : 5) - 4, 15 + r() * 3]); }
-    heads.push([100, 98, 17]);
-    heads.sort((a, b) => a[1] - b[1]).forEach((h, i) => g += flower(p.fl, h[0], h[1], h[2], p.c[i % p.c.length], 0));
-    g += `<path d="M30 112V168A70 18 0 0 0 170 168V112A70 18 0 0 1 30 112Z" fill="${p.w}"/><path d="M30 112V168A70 18 0 0 0 64 182V126A70 18 0 0 1 30 112Z" fill="#fff" opacity=".12"/><path d="M30 140A70 18 0 0 0 170 140" stroke="#c9a227" stroke-width="5" fill="none"/>`;
-    if (p.id === "G-02") g += `<rect x="128" y="150" width="50" height="34" rx="5" fill="#6b3e1f"/><path d="M128 162h50M153 150v34" stroke="#c9a227" stroke-width="3"/>`;
-  }
-  return `<svg viewBox="0 0 200 200" role="img" aria-label="${p.name}">${g}</svg>`;
-};
+/* ---------- Photos: img/<code>.jpg, square ---------- */
+const art = p => `<img src="img/${p.id}.jpg" alt="${p.name}" width="800" height="800" loading="lazy">`;
 
 /* ---------- State ---------- */
 const $ = id => document.getElementById(id);
@@ -268,10 +229,9 @@ const card = p => {
   const n = cart.filter(l => l.id === p.id).reduce((a, l) => a + l.q, 0);
   return `<button class="item" type="button" data-id="${p.id}"><div class="art">${art(p)}</div><div class="tx"><b>${p.name}</b><div class="row"><span class="price">${sar(p.price)}</span>${n ? `<span class="inq" aria-label="في السلة ${n}">✓ ${n}</span>` : `<span class="code">${p.id}</span>`}</div></div></button>`;
 };
-// The same bouquet can show on both views, so each drawing's gradient id gets its own prefix
 const drawGrid = () => {
   $("grid").innerHTML = P.filter(p => cat === "الكل" || p.cat === cat).map(card).join("");
-  $("best").innerHTML = BEST.map(prod).map(card).join("").replace(/(id="|url\(#)g(?=[A-Z]-)/g, "$1h");
+  $("best").innerHTML = BEST.map(prod).map(card).join("");
 };
 const drawBar = () => {
   const n = cart.reduce((a, l) => a + l.q, 0);
@@ -419,7 +379,7 @@ const route = () => {
   $("menuView").hidden = v !== "menu"; $("homeView").hidden = v !== "home"; $("orderView").hidden = v !== "order"; $("back").hidden = v === "home";
   document.querySelector(".sub").textContent = {menu: "اختر اللي يعجبك ويوصلنا طلبك على واتساب", home: TAGLINE, order: "صور المنتجات المطلوبة"}[v];
   document.querySelector(".facts").hidden = v === "order";
-  $("photos").innerHTML = items.map(([p, q]) => `<figure><div class="art">${art(p)}</div><figcaption><span><b>${p.name}</b><span class="code">${p.id}</span></span><span class="n">العدد ${q}</span></figcaption></figure>`).join("").replace(/(id="|url\(#)g(?=[A-Z]-)/g, "$1o");
+  $("photos").innerHTML = items.map(([p, q]) => `<figure><div class="art">${art(p)}</div><figcaption><span><b>${p.name}</b><span class="code">${p.id}</span></span><span class="n">العدد ${q}</span></figcaption></figure>`).join("");
   drawBar();
   scrollTo(0, 0);
 };
